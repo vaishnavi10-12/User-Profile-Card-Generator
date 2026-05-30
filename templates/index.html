@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Card Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <button class="mode-toggle" id="modeToggle" title="Toggle dark/light mode">
+    <span class="mode-icon sun">☀️</span>
+    <span class="mode-icon moon">🌙</span>
+    <span class="mode-knob"></span>
+  </button>
+
+  <header class="site-header">
+    <div class="logo"><span class="logo-dot"></span>ProfileForge</div>
+    <p class="tagline">Craft your digital identity in seconds</p>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- FORM PANEL -->
+    <section class="panel form-panel">
+      <h2 class="panel-title">Your Details</h2>
+      <p class="panel-sub">Fill in the fields below and generate your card.</p>
+
+      <form id="profileForm" novalidate>
+
+        <div class="field-group" id="fg-name">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name"
+            placeholder="e.g. Priya Krishnamurthy" autocomplete="off"/>
+          <span class="error-msg" id="err-name"></span>
+        </div>
+
+        <div class="field-group" id="fg-bio">
+          <label for="bio">Bio / About Me</label>
+          <textarea id="bio" name="bio"
+            placeholder="A short introduction about yourself…" rows="4"></textarea>
+          <span class="error-msg" id="err-bio"></span>
+        </div>
+
+        <!-- Image: URL input OR file upload -->
+        <div class="field-group" id="fg-image_url">
+          <label>Profile Image</label>
+
+          <!-- Tab switcher -->
+          <div class="img-tabs">
+            <button type="button" class="img-tab active" data-tab="url">🔗 Image URL</button>
+            <button type="button" class="img-tab"        data-tab="file">📁 Upload File</button>
+          </div>
+
+          <!-- URL input -->
+          <div class="img-tab-content" id="tab-url">
+            <input type="url" id="image_url" name="image_url"
+              placeholder="https://example.com/photo.jpg" autocomplete="off"/>
+          </div>
+
+          <!-- File upload -->
+          <div class="img-tab-content" id="tab-file" style="display:none;">
+            <label class="file-drop" for="imageFile" id="fileDrop">
+              <span class="file-drop-icon">📂</span>
+              <span class="file-drop-text" id="fileDropText">Click or drag image here</span>
+              <input type="file" id="imageFile" accept="image/*" style="display:none"/>
+            </label>
+          </div>
+
+          <!-- Preview thumbnail -->
+          <div class="img-preview-wrap" id="imgPreviewWrap" style="display:none;">
+            <img id="imgPreview" src="" alt="preview"/>
+            <button type="button" class="img-clear" id="imgClear">✕</button>
+          </div>
+
+          <span class="error-msg" id="err-image_url"></span>
+        </div>
+
+        <button type="submit" class="btn-generate" id="submitBtn">
+          <span class="btn-text">Generate Card</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- CARD PANEL -->
+    <section class="panel card-panel">
+      <h2 class="panel-title">Preview</h2>
+      <p class="panel-sub">Your generated profile card appears here.</p>
+
+      <div class="card-stage">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <p>Your card will appear here<br>once you submit the form.</p>
+        </div>
+
+        <div class="profile-card" id="profileCard" style="display:none;">
+          <div class="card-glow"></div>
+          <div class="card-avatar-wrap">
+            <img class="card-avatar" id="cardAvatar" src="" alt=""/>
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name" id="cardName"></h3>
+            <div class="card-divider"></div>
+            <p class="card-bio" id="cardBio"></p>
+          </div>
+          <div class="card-footer">
+            <span class="badge">Profile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
